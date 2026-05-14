@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchemeSaathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-icon">
+                <i class="fas fa-landmark"></i>
+            </div>
+            <h2 class="preloader-title">SchemeSaathi</h2>
+            <div class="preloader-loader">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('home')">
+                <i class="fas fa-landmark"></i>
+                <span>SchemeSaathi<span class="accent"></span></span>
+            </div>
+            <div class="nav-links">
+                <a class="nav-link active" onclick="scrollToSection('home')"><i class="fas fa-home"></i> Home</a>
+                <a class="nav-link" onclick="scrollToSection('schemes')"><i class="fas fa-file-contract"></i> Schemes</a>
+                <a class="nav-link" onclick="scrollToSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a class="nav-link" onclick="scrollToSection('finance')"><i class="fas fa-wallet"></i> Finance</a>
+                <a class="nav-link" onclick="scrollToSection('chatbot')"><i class="fas fa-robot"></i> AI Chat</a>
+                <a class="nav-link" onclick="scrollToSection('contact')"><i class="fas fa-phone"></i> Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" id="themeBtn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="langEn" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" id="langHi" onclick="setLanguage('hi')">हिं</button>
+                </div>
+                <button class="nav-btn" id="notifBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-badge">0</span>
+                </button>
+                <button class="btn btn-primary" onclick="openAuthModal()">
+                    <i class="fas fa-user"></i> <span id="authBtnText">Login</span>
+                </button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="notifications-panel" id="notificationsPanel">
+            <div class="notif-header">
+                <h4>Notifications</h4>
+                <button id="clearNotifs">Clear All</button>
+            </div>
+            <div class="notif-list" id="notificationsList"></div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Government Scheme Portal</span>
+                </div>
+                <h1 class="hero-title">
+                    Discover <span class="gradient-text">Government Schemes</span>
+                </h1>
+                <p class="hero-description">
+                    Find and apply for government schemes easily. Get detailed information, check eligibility, and apply directly.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-glow btn-lg" onclick="scrollToSection('schemes')">
+                        Explore Schemes
+                    </button>
+                    <button class="btn btn-secondary btn-glow btn-lg" onclick="scrollToSection('chatbot')">
+                        Chat with AI
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-glow"></div>
+                <div class="visual-main">
+                    <div class="visual-main-inner">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                </div>
+                <div class="visual-card visual-card-1">
+                    <i class="fas fa-seedling"></i>
+                    <h4>PM Kisan</h4>
+                    <p>₹6000/year</p>
+                </div>
+                <div class="visual-card visual-card-2">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Ayushman</h4>
+                    <p>₹5L Cover</p>
+                </div>
+                <div class="visual-card visual-card-3">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Scholarships</h4>
+                    <p>Free Education</p>
+                </div>
+                <div class="visual-card visual-card-4">
+                    <i class="fas fa-briefcase"></i>
+                    <h4>Startup India</h4>
+                    <p>Funding</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('features')">
+            <span>Scroll to Explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-star"></i> Premium Features</span>
+                <h2 class="section-title">Everything You Need in <span class="gradient-text">One Platform</span></h2>
+                <p class="section-description">Experience the most advanced government scheme portal with AI-powered features and premium design.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Smart Search</h3>
+                    <p>Find schemes instantly with AI-powered search and advanced filtering.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Chat Assistant</h3>
+                    <p>Get detailed scheme information and personalized guidance from our AI.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h3>Eligibility Check</h3>
+                    <p>Accurate eligibility verification with detailed analysis and recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Direct Apply</h3>
+                    <p>Apply for schemes directly with official government links.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Finance Tracker</h3>
+                    <p>Manage your finances, track expenses, and set budgets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Real-time Alerts</h3>
+                    <p>Get notified about new schemes, deadlines, and updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="schemes-section" id="schemes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-file-contract"></i> All Schemes</span>
+                <h2 class="section-title">Explore <span class="gradient-text">Government Schemes</span></h2>
+                <p class="section-description">Browse through our comprehensive database of government schemes with detailed information.</p>
+            </div>
+            <div class="filter-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="schemeSearch" placeholder="Search schemes...">
+                </div>
+                <div class="quick-categories" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px;">
+                    <button class="quick-category-btn active" data-cat="" onclick="filterByCategory('')">All</button>
+                    <button class="quick-category-btn" data-cat="agriculture" onclick="filterByCategory('agriculture')">🌾 Agriculture</button>
+                    <button class="quick-category-btn" data-cat="health" onclick="filterByCategory('health')">❤️ Health</button>
+                    <button class="quick-category-btn" data-cat="education" onclick="filterByCategory('education')">📚 Education</button>
+                    <button class="quick-category-btn" data-cat="startup" onclick="filterByCategory('startup')">🚀 Startup</button>
+                    <button class="quick-category-btn" data-cat="women" onclick="filterByCategory('women')">👩 Women</button>
+                    <button class="quick-category-btn" data-cat="skill" onclick="filterByCategory('skill')">🛠️ Skill</button>
+                </div>
+                <select id="categoryFilter" class="filter-select" style="display:none;">
+                    <option value="">All Categories</option>
+                    <option value="agriculture">Agriculture</option>
+                    <option value="health">Health</option>
+                    <option value="education">Education</option>
+                    <option value="startup">Startup/Business</option>
+                    <option value="women">Women Empowerment</option>
+                    <option value="skill">Skill Development</option>
+                </select>
+            </div>
+            <div class="schemes-grid" id="schemesGrid"></div>
+        </div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-tachometer-alt"></i> Dashboard</span>
+                <h2 class="section-title">Your <span class="gradient-text">Personal Dashboard</span></h2>
+                <p class="section-description">Manage your profile, track applications, and use powerful tools.</p>
+            </div>
+            <div id="dashboardLoginPrompt" style="text-align:center;padding:60px;background:var(--bg-white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);">
+                <i class="fas fa-lock" style="font-size:64px;color:var(--primary);margin-bottom:24px;display:block;"></i>
+                <h3 style="font-family:'Poppins',sans-serif;font-size:28px;font-weight:800;margin-bottom:16px;">Login Required</h3>
+                <p style="color:var(--text-light);font-size:16px;margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto;">Please login to access your personal dashboard, track applications, and use all premium tools.</p>
+                <button class="btn btn-primary btn-glow btn-lg" onclick="openAuthModal()"><i class="fas fa-sign-in-alt"></i> Login / Register</button>
+            </div>
+            <div id="dashboardContent" style="display:none;">
+            <div class="dashboard-wrapper">
+                <div class="dashboard-sidebar">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <h4 id="profileNameDisplay">Guest User</h4>
+                            <p id="profileEmailDisplay">Complete your profile</p>
+                        </div>
+                    </div>
+                    <div class="sidebar-menu">
+                        <button class="sidebar-btn active" data-tab="tab-applications">
+                            <i class="fas fa-file-alt"></i> My Applications
+                        </button>
+                        <button class="sidebar-btn" data-tab="tab-documents">
+                            <i class="fas fa-folder-open"></i> My Documents
+                        </button>
+                        <button class="sidebar-btn" data-tab="tab-favorites">
+                            <i class="fas fa-heart"></i> Favorites
+                        </button>
+                        <button class="sidebar-btn" data-tab="tab-tools">
+                            <i class="fas fa-tools"></i> Tools
+                        </button>
+                        <button class="sidebar-btn" data-tab="tab-profile">
+                            <i class="fas fa-cog"></i> Profile
+                        </button>
+                    </div>
+                    <div class="dashboard-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="appCount">0</div>
+                            <div class="stat-label">Applications</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="favCount">0</div>
+                            <div class="stat-label">Favorites</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="tab-content active" id="tab-applications">
+                        <h3><i class="fas fa-file-alt"></i> My Applications</h3>
+                        <div id="applicationsContainer"></div>
+                    </div>
+                    <div class="tab-content" id="tab-favorites">
+                        <h3><i class="fas fa-heart"></i> Favorite Schemes</h3>
+                        <div id="favoritesContainer"></div>
+                    </div>
+                    <div class="tab-content" id="tab-documents">
+                        <h3><i class="fas fa-folder-open"></i> My Documents</h3>
+                        <div class="documents-grid" id="documentsContainer">
+                            <div class="document-card">
+                                <div class="doc-icon"><i class="fas fa-id-card"></i></div>
+                                <div class="doc-info">
+                                    <h4>Aadhaar Card</h4>
+                                    <p>Unique identification number</p>
+                                </div>
+                                <div class="doc-action">
+                                    <input type="file" id="docAadhaar" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="handleDocUpload('aadhaar', this)">
+                                    <button class="btn btn-primary" onclick="document.getElementById('docAadhaar').click()">Upload</button>
+                                </div>
+                            </div>
+                            <div class="document-card">
+                                <div class="doc-icon"><i class="fas fa-credit-card"></i></div>
+                                <div class="doc-info">
+                                    <h4>PAN Card</h4>
+                                    <p>Permanent Account Number</p>
+                                </div>
+                                <div class="doc-action">
+                                    <input type="file" id="docPan" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="handleDocUpload('pan', this)">
+                                    <button class="btn btn-primary" onclick="document.getElementById('docPan').click()">Upload</button>
+                                </div>
+                            </div>
+                            <div class="document-card">
+                                <div class="doc-icon"><i class="fas fa-passport"></i></div>
+                                <div class="doc-info">
+                                    <h4>Passport</h4>
+                                    <p>Travel document</p>
+                                </div>
+                                <div class="doc-action">
+                                    <input type="file" id="docPassport" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="handleDocUpload('passport', this)">
+                                    <button class="btn btn-primary" onclick="document.getElementById('docPassport').click()">Upload</button>
+                                </div>
+                            </div>
+                            <div class="document-card">
+                                <div class="doc-icon"><i class="fas fa-home"></i></div>
+                                <div class="doc-info">
+                                    <h4>Address Proof</h4>
+                                    <p>Electricity bill, ration card</p>
+                                </div>
+                                <div class="doc-action">
+                                    <input type="file" id="docAddress" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="handleDocUpload('address', this)">
+                                    <button class="btn btn-primary" onclick="document.getElementById('docAddress').click()">Upload</button>
+                                </div>
+                            </div>
+                            <div class="document-card">
+                                <div class="doc-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="doc-info">
+                                    <h4>Education Certificate</h4>
+                                    <p>Marksheet, degree</p>
+                                </div>
+                                <div class="doc-action">
+                                    <input type="file" id="docEducation" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="handleDocUpload('education', this)">
+                                    <button class="btn btn-primary" onclick="document.getElementById('docEducation').click()">Upload</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-tools">
+                        <h3><i class="fas fa-tools"></i> Tools</h3>
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <h4><i class="fas fa-check-double"></i> Eligibility Checker</h4>
+                                <select id="schemeSelect">
+                                    <option value="">Select a scheme</option>
+                                </select>
+                                <button class="btn btn-primary" id="checkEligibilityBtn">Check Eligibility</button>
+                                <div id="eligibilityResult"></div>
+                            </div>
+                            <div class="tool-card">
+                                <h4><i class="fas fa-exchange-alt"></i> Compare Schemes</h4>
+                                <select id="compare1">
+                                    <option value="">Select Scheme 1</option>
+                                </select>
+                                <select id="compare2">
+                                    <option value="">Select Scheme 2</option>
+                                </select>
+                                <button class="btn btn-primary" id="showComparisonBtn">Compare</button>
+                                <button class="btn btn-secondary" onclick="openCompareModal()">Advanced Compare</button>
+                                <div id="comparisonResult"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-profile">
+                        <h3><i class="fas fa-user"></i> Profile Settings</h3>
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profileName" placeholder="Enter your name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" placeholder="Enter email">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Age</label>
+                                    <input type="number" id="profileAge" placeholder="Age">
+                                </div>
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select id="profileGender">
+                                        <option value="">Select</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Occupation</label>
+                                    <input type="text" id="profileOccupation" placeholder="Your occupation">
+                                </div>
+                                <div class="form-group">
+                                    <label>Annual Income</label>
+                                    <select id="profileIncome">
+                                        <option value="">Select</option>
+                                        <option value="<1L">Less than ₹1 Lakh</option>
+                                        <option value="1-3L">₹1-3 Lakh</option>
+                                        <option value="3-5L">₹3-5 Lakh</option>
+                                        <option value="5-10L">₹5-10 Lakh</option>
+                                        <option value="10L+">Above ₹10 Lakh</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <select id="profileState">
+                                    <option value="">Select State</option>
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                    <option value="Assam">Assam</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Chhattisgarh">Chhattisgarh</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Jharkhand">Jharkhand</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg">Save Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="finance-section" id="finance">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-wallet"></i> Finance Manager</span>
+                <h2 class="section-title">Smart <span class="gradient-text">Financial Management</span></h2>
+                <p class="section-description">Track your income, expenses, savings, and manage your budget efficiently.</p>
+            </div>
+            <div class="finance-grid">
+                <div class="finance-summary">
+                    <h3><i class="fas fa-chart-line"></i> Financial Summary</h3>
+                    <div class="summary-cards">
+                        <div class="summary-card income">
+                            <i class="fas fa-arrow-up"></i>
+                            <div>
+                                <span>Total Income</span>
+                                <h4 id="sumIncome">₹0</h4>
+                            </div>
+                        </div>
+                        <div class="summary-card expense">
+                            <i class="fas fa-arrow-down"></i>
+                            <div>
+                                <span>Total Expense</span>
+                                <h4 id="sumExpense">₹0</h4>
+                            </div>
+                        </div>
+                        <div class="summary-card savings">
+                            <i class="fas fa-piggy-bank"></i>
+                            <div>
+                                <span>Savings</span>
+                                <h4 id="sumSavings">₹0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="finance-chart-container">
+                        <h4>Expense Breakdown</h4>
+                        <div class="finance-chart" id="financeChart"></div>
+                    </div>
+                    <div class="budget-section">
+                        <h4>Budget Tracker</h4>
+                        <input type="number" id="budgetLimit" placeholder="Set monthly budget">
+                        <button class="btn btn-primary" id="setBudgetBtn">Set Budget</button>
+                        <div class="budget-bar">
+                            <div class="budget-progress" id="budgetProgress"></div>
+                        </div>
+                        <p id="budgetMessage" style="margin-top:12px;"></p>
+                    </div>
+                </div>
+                <div class="transactions-section">
+                    <h3><i class="fas fa-exchange-alt"></i> Add Transaction</h3>
+                    <form class="transaction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Type</label>
+                                <select id="transType">
+                                    <option value="income">Income</option>
+                                    <option value="expense">Expense</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="transDate">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="transDesc" placeholder="What was this for?">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="transCategory">
+                                    <option value="salary">Salary</option>
+                                    <option value="food">Food</option>
+                                    <option value="rent">Rent</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="shopping">Shopping</option>
+                                    <option value="health">Health</option>
+                                    <option value="education">Education</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount (₹)</label>
+                                <input type="number" id="transAmount" placeholder="Amount">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-lg" id="addTransBtn">
+                            <i class="fas fa-plus"></i> Add Transaction
+                        </button>
+                    </form>
+                    <div class="transactions-table">
+                        <h4><i class="fas fa-list"></i> Recent Transactions</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chatbot-section" id="chatbot">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-robot"></i> AI Assistant</span>
+                <h2 class="section-title">Chat with <span class="gradient-text">SchemeSaathi</span></h2>
+                <p class="section-description">Get instant answers about any government scheme, eligibility, and application process.</p>
+            </div>
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <div class="chatbot-info">
+                        <i class="fas fa-robot"></i>
+                        <div>
+                            <h3>SchemeSaathi</h3>
+                            <span class="online-status"><i class="fas fa-circle"></i> Online</span>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <button class="tts-toggle active" id="ttsToggle"><i class="fas fa-volume-up"></i> Voice ON</button>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>👋 Hello! I'm SchemeSaathi. Ask me about any government scheme like PM Kisan, Ayushman Bharat, Startup India, scholarships, women schemes, and more! I'll provide you with detailed information.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-suggestions">
+                    <button class="suggestion-btn" onclick="sendSuggestion('Tell me about PM Kisan Yojana')">
+                        <i class="fas fa-seedling"></i> PM Kisan
+                    </button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('Explain Ayushman Bharat')">
+                        <i class="fas fa-heartbeat"></i> Ayushman
+                    </button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('What is Startup India?')">
+                        <i class="fas fa-rocket"></i> Startup
+                    </button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('Tell about scholarships')">
+                        <i class="fas fa-graduation-cap"></i> Scholarships
+                    </button>
+                </div>
+                <div class="chat-input-area">
+                    <button class="voice-input-btn" id="voiceInputBtn" title="Voice Input"><i class="fas fa-microphone"></i></button>
+                    <input type="text" id="chatInput" placeholder="Type your message...">
+                    <button class="send-btn" id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-quote-left"></i> Testimonials</span>
+                <h2 class="section-title">What Our <span class="gradient-text">Users Say</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"SchemeSaathi helped me find the perfect schemes for my farming needs. The AI chat is amazing!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div>
+                            <h4>Rajesh Sharma</h4>
+                            <span>Farmer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The eligibility checker saved me so much time! I applied for Ayushman Bharat and got approved."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PK</div>
+                        <div>
+                            <h4>Priya Kumari</h4>
+                            <span>Housewife</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"As a startup founder, SchemeSaathi helped me find funding schemes. The finance tracker is fantastic!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AP</div>
+                        <div>
+                            <h4>Amit Patel</h4>
+                            <span>Entrepreneur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feedback-section" id="feedback">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-star"></i> Feedback & Ratings</span>
+                <h2 class="section-title">Share Your <span class="gradient-text">Experience</span></h2>
+                <p class="section-description">Help us improve! Rate SchemeSaathi and share your valuable feedback.</p>
+            </div>
+            <div class="feedback-wrapper" style="grid-template-columns: 1fr; max-width: 700px; margin: 40px auto 0;">
+                <div class="feedback-form-container">
+                    <h3>Leave Feedback</h3>
+                    <form id="feedbackForm" class="feedback-form">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="feedbackName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Rating</label>
+                            <div class="star-rating" id="starRating">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="ratingValue" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Your Feedback</label>
+                            <textarea id="feedbackText" placeholder="Share your thoughts..." rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow btn-lg">
+                            <i class="fas fa-paper-plane"></i> Submit Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-question-circle"></i> FAQs</span>
+                <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>What is SchemeSaathi?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>SchemeSaathi is a premium platform that helps citizens discover, learn about, and apply for various government welfare schemes with AI-powered assistance.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>How accurate is the eligibility check?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our eligibility checker provides accurate analysis based on your profile information and scheme criteria. Always verify with official sources.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Are the application links official?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! All application links direct you to the official government portals for authentic and secure application process.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Is my data safe?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Your data is stored locally on your device. We don't collect or send any personal information to external servers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-envelope"></i> Contact Us</span>
+                <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Address</h4>
+                        <p>123 Government Scheme Street, India</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>support@schemesaathi.ai</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>Phone</h4>
+                        <p>+91 1800-123-4567</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Your email">
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="Your message"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="logo">
+                        <i class="fas fa-landmark"></i>
+                        <span>SchemeSaathi<span class="accent"></span></span>
+                    </div>
+                    <p>Your gateway to government schemes with AI-powered guidance.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a onclick="scrollToSection('home')">Home</a></li>
+                        <li><a onclick="scrollToSection('schemes')">Schemes</a></li>
+                        <li><a onclick="scrollToSection('dashboard')">Dashboard</a></li>
+                        <li><a onclick="scrollToSection('chatbot')">AI Chat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Schemes</h4>
+                    <ul>
+                        <li><a>PM Kisan</a></li>
+                        <li><a>Ayushman Bharat</a></li>
+                        <li><a>Startup India</a></li>
+                        <li><a>Skill India</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Get updates about new schemes</p>
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Your email">
+                        <button class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SchemeSaathi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab" id="fab">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-overlay" onclick="closeAuthModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-auth="login">Login</button>
+                <button class="auth-tab" data-auth="register">Register</button>
+            </div>
+            <div class="auth-form active" id="loginForm">
+                <form>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                </form>
+            </div>
+            <div class="auth-form" id="registerForm">
+                <form>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="regConfirmPass" placeholder="Confirm password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-overlay" onclick="closeDetailModal()"></div>
+        <div class="modal-content detail-modal">
+            <button class="modal-close" onclick="closeDetailModal()"><i class="fas fa-times"></i></button>
+            <div id="schemeDetail"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="compareModal">
+        <div class="modal-overlay" onclick="closeCompareModal()"></div>
+        <div class="modal-content compare-modal">
+            <button class="modal-close" onclick="closeCompareModal()"><i class="fas fa-times"></i></button>
+            <h2>Compare Schemes</h2>
+            <div class="compare-selectors">
+                <select id="compareSelect1">
+                    <option value="">Select Scheme 1</option>
+                </select>
+                <select id="compareSelect2">
+                    <option value="">Select Scheme 2</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="showAdvancedComparison()">Compare Now</button>
+            <div id="advancedComparison"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
